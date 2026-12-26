@@ -1,32 +1,20 @@
-inline static int sumToN( unsigned int __n )
+inline static long long sum_till_n(int __n)
 {
-    return (__n * (__n + 1) ) / 2;
+    return (__n * (__n + 1)) / 2;
 }
 
-inline static int missingNumber(int* __array, const unsigned short int __len)
+inline static int missingNumber(int* __array, const int __len)
 {
-    int* iterator = __array;
+    const int*const end = __array + __len;
 
-    int sum = *iterator;
+    long long sum_of_array_values = 0;
 
-    int smallest = *iterator, largest = *iterator;
-
-    ++iterator;
-
-    for(unsigned short int i = 1; i < __len; ++i , ++iterator)
+    while(__array < end)
     {
-        sum += *iterator;
+        sum_of_array_values += *__array;
 
-        if( *iterator < smallest ) smallest = *iterator;
-
-        else if( *iterator > largest ) largest = *iterator;
+        ++__array;
     }
 
-    int output = sumToN(largest) - (sumToN( smallest) - smallest) - sum;
-
-    if ( output == 0 && smallest == 0) return largest + 1; 
-    
-    else if ( output == 0 ) return smallest - 1;
-
-    return ( output < 0 ) ? -output : output;
+    return sum_till_n(__len) - sum_of_array_values;
 }
