@@ -17,7 +17,7 @@
 ---
 
 ## 🔗 Creator link
-[![portfolio](https://img.shields.io/badge/my_portfolio-000?style=for-the-badge&logo=ko-fi&logoColor=white)](https://sakshamjoshi.vercel.app/)
+[![portfolio](https://img.shields.io/badge/my_portfolio-000?style=for-the-badge&logo=ko-fi&logoColor=white)](https://sakshamjoshi.com/)
 [![linkedin](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sakshamjoshi27)
 [![Github](https://img.shields.io/badge/Visit_my-Github-purple)](https://github.com/saksham-joshi)
 [![X(Twitter)](https://img.shields.io/twitter/follow/sakshamjoshi27
