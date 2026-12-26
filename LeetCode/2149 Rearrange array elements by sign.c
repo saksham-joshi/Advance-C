@@ -8,49 +8,28 @@ inline static int* rearrangeArray(int* __array, int __len, int* __new_len)
 
     const int*const writer_end = modified_arr + __len;
 
-    int* reader = __array;
+    int* pos_writer = modified_arr;
 
-    int* writer = modified_arr;
+    int* neg_writer = pos_writer + 1;
 
-    int* pos_of_first_neg_value = NULL;
+    const int* reader = __array;
 
-    // writing only positive values
-    while(reader < reader_end && writer < writer_end)
+    while(__array < reader_end)
     {
-        if(*reader >= 0)
+        if(*__array < 0)
         {
-            *writer = *reader;
+            *neg_writer = *__array;
 
-            writer += 2;
+            neg_writer += 2;
+        }
+        else
+        {
+            *pos_writer = *__array;
+
+            pos_writer += 2;
         }
 
-        else if(pos_of_first_neg_value == NULL && *reader < 0) pos_of_first_neg_value = reader;
-
-        ++reader;
-    }
-
-    // it may happen that pos_of_neg_value may got skipped
-    if(pos_of_first_neg_value == NULL)
-    {
-        while(reader < reader_end && *reader >= 0) ++reader;
-
-        pos_of_first_neg_value = reader;
-    }
-
-    reader = pos_of_first_neg_value;
-
-    writer = modified_arr + 1;
-
-    // writing negative values
-    while(reader < reader_end && writer < writer_end)
-    {
-        if(*reader < 0)
-        {
-            *writer = *reader;
-
-            writer += 2;
-        }
-        ++reader;
+        ++__array;
     }
 
     return modified_arr;
