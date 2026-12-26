@@ -48,7 +48,8 @@ inline static void vectorPushBack( VectorPtr_t __vector , BaseVector_t __value )
 }
 
 
-/*|====[ A Sample code of how to use SimpleString ]====|*/
+/*
+// |====[ A Sample code of how to use Vector ]====|
 
 int main ( void )
 {
@@ -57,5 +58,5 @@ int main ( void )
 
     // inserting new value to the vector
     vectorPushBack(&vec , 91);
-
 }
+*/
